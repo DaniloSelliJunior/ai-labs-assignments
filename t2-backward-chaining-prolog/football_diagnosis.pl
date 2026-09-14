@@ -77,3 +77,17 @@ gols_feitos(2).
 salarios(atrasados).
 %% <<< FIM SITUACAO 1
 
+%% ----------------------------------------------------------------------------
+%% 4. INTERFACE
+%% ----------------------------------------------------------------------------
+
+% diagnostico/0: lista (sem repetições) todos os problemas deriváveis.
+diagnostico :-
+    findall(P, problema(P), Ps0),
+    sort(Ps0, Ps),
+    (   Ps == []
+    ->  writeln('Nenhum problema pode ser derivado da situacao inicial.')
+    ;   writeln('Problemas identificados:'),
+        forall(member(P, Ps), format('  - ~w~n', [P]))
+    ).
+
