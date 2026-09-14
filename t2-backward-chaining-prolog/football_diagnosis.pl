@@ -48,6 +48,12 @@ situacao_de_gols(boa) :- gols_sofridos(X), gols_feitos(Y), \+ maior(X, Y).
 % 11) Cartao_vermelho(x) -> Suspenso(x)
 suspenso(X) :- cartao_vermelho(X).
 
+% 12) Jogador(x) ^ Faltou_do_treino(x) -> Preparo_fisico(Ruim)
+preparo_fisico(ruim) :- jogador(X), faltou_do_treino(X).
+
+% 13) Jogador(x) ^ Lento(x) -> Preparo_fisico(Ruim)
+preparo_fisico(ruim) :- jogador(X), lento(X).
+
 % Predicado auxiliar: Maior(x,y) significa x > y (numérico)
 maior(X, Y) :- X > Y.
 
