@@ -22,3 +22,9 @@ problema(equipe_tecnica) :- atritos(constantes), situacao_psicologica(ruim).
 % 3) Preparo_fisico(Bom) ^ Atritos(Raros) ^ Situacao_de_gols(Ruim) -> Problema(Time)
 problema(time) :- preparo_fisico(bom), atritos(raros), situacao_de_gols(ruim).
 
+% 4) Atritos(Constantes) ^ Salarios(Atrasados) -> Problema(Insatisfacao_financeira)
+problema(insatisfacao_financeira) :- atritos(constantes), salarios(atrasados).
+
+% 5) Preparo_fisico(Bom) ^ Situacao_de_gols(Boa) ^ Salarios(Em_dia) -> Problema(Nenhum)
+problema(nenhum) :- preparo_fisico(bom), situacao_de_gols(boa), salarios(em_dia).
+
