@@ -19,3 +19,6 @@ problema(preparo_fisico) :- preparo_fisico(ruim).
 % 2) Atritos(Constantes) ^ Situacao_psicologica(Ruim) -> Problema(Equipe_tecnica)
 problema(equipe_tecnica) :- atritos(constantes), situacao_psicologica(ruim).
 
+% 3) Preparo_fisico(Bom) ^ Atritos(Raros) ^ Situacao_de_gols(Ruim) -> Problema(Time)
+problema(time) :- preparo_fisico(bom), atritos(raros), situacao_de_gols(ruim).
+
