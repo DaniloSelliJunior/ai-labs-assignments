@@ -8,3 +8,14 @@
 %% Aluno: Danilo Djovano Selli Junior - RA 842868
 %% ============================================================================
 
+%% ----------------------------------------------------------------------------
+%% 2. BASE DE CONHECIMENTO (regras 1 a 13, já em forma de cláusula)
+%% Constantes da lógica (Ruim, Bom, Raros, ...) viram átomos em minúsculas.
+%% ----------------------------------------------------------------------------
+
+% 1) Preparo_fisico(Ruim) -> Problema(Preparo_fisico)
+problema(preparo_fisico) :- preparo_fisico(ruim).
+
+% 2) Atritos(Constantes) ^ Situacao_psicologica(Ruim) -> Problema(Equipe_tecnica)
+problema(equipe_tecnica) :- atritos(constantes), situacao_psicologica(ruim).
+
