@@ -35,3 +35,9 @@ atritos(constantes) :- jogador(X), tecnico(Y), discute(X, Y).
 %    (com a condição extra: x e y são jogadores DIFERENTES)
 atritos(constantes) :- jogador(X), jogador(Y), X \= Y, discute(X, Y).
 
+% 8) Jogador(x) ^ Suspenso(x) -> Situacao_psicologica(Ruim)
+situacao_psicologica(ruim) :- jogador(X), suspenso(X).
+
+% 11) Cartao_vermelho(x) -> Suspenso(x)
+suspenso(X) :- cartao_vermelho(X).
+
