@@ -57,3 +57,23 @@ preparo_fisico(ruim) :- jogador(X), lento(X).
 % Predicado auxiliar: Maior(x,y) significa x > y (numérico)
 maior(X, Y) :- X > Y.
 
+%% ----------------------------------------------------------------------------
+%% 3. SITUAÇÕES INICIAIS ESPECÍFICAS
+%% Deixe ativa só UMA por execução. Constantes de Skolem: sk1, sk2, sk3
+%% (substituem as variáveis existenciais).
+%% ----------------------------------------------------------------------------
+
+%% >>> SITUACAO 1  (esperado: equipe_tecnica e insatisfacao_financeira)
+%% Preparo_fisico(Bom), Jogador(Jorge), Cartao_vermelho(Jorge),
+%% EXISTE x (Tecnico(x) ^ Discute(Jorge,x)), Gols_sofridos(1), Gols_feitos(2),
+%% Salarios(Atrasados)
+preparo_fisico(bom).
+jogador(jorge).
+cartao_vermelho(jorge).
+tecnico(sk1).
+discute(jorge, sk1).
+gols_sofridos(1).
+gols_feitos(2).
+salarios(atrasados).
+%% <<< FIM SITUACAO 1
+
