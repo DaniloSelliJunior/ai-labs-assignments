@@ -77,6 +77,20 @@ gols_feitos(2).
 salarios(atrasados).
 %% <<< FIM SITUACAO 1
 
+%% >>> SITUACAO 2  (esperado: preparo_fisico e equipe_tecnica)
+%% Jogador(Lucas), Lento(Lucas), EXISTE x (Jogador(x) ^ Cartao_vermelho(x)),
+%% EXISTE x,y (Jogador(x) ^ Jogador(y) ^ Discute(x,y)), Gols_sofridos(3), Gols_feitos(5)
+% jogador(lucas).
+% lento(lucas).
+% jogador(sk1).
+% cartao_vermelho(sk1).
+% jogador(sk2).
+% jogador(sk3).
+% discute(sk2, sk3).
+% gols_sofridos(3).
+% gols_feitos(5).
+%% <<< FIM SITUACAO 2
+
 %% ----------------------------------------------------------------------------
 %% 4. INTERFACE
 %% ----------------------------------------------------------------------------
