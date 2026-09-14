@@ -38,6 +38,16 @@ atritos(constantes) :- jogador(X), jogador(Y), X \= Y, discute(X, Y).
 % 8) Jogador(x) ^ Suspenso(x) -> Situacao_psicologica(Ruim)
 situacao_psicologica(ruim) :- jogador(X), suspenso(X).
 
+% 9) Gols_sofridos(x) ^ Gols_feitos(y) ^ Maior(x,y) -> Situacao_de_gols(Ruim)
+situacao_de_gols(ruim) :- gols_sofridos(X), gols_feitos(Y), maior(X, Y).
+
+% 10) Gols_sofridos(x) ^ Gols_feitos(y) ^ ~Maior(x,y) -> Situacao_de_gols(Boa)
+%     (negação por falha: \+ Maior(x,y))
+situacao_de_gols(boa) :- gols_sofridos(X), gols_feitos(Y), \+ maior(X, Y).
+
 % 11) Cartao_vermelho(x) -> Suspenso(x)
 suspenso(X) :- cartao_vermelho(X).
+
+% Predicado auxiliar: Maior(x,y) significa x > y (numérico)
+maior(X, Y) :- X > Y.
 
