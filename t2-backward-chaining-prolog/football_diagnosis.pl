@@ -28,3 +28,10 @@ problema(insatisfacao_financeira) :- atritos(constantes), salarios(atrasados).
 % 5) Preparo_fisico(Bom) ^ Situacao_de_gols(Boa) ^ Salarios(Em_dia) -> Problema(Nenhum)
 problema(nenhum) :- preparo_fisico(bom), situacao_de_gols(boa), salarios(em_dia).
 
+% 6) Jogador(x) ^ Tecnico(y) ^ Discute(x,y) -> Atritos(Constantes)
+atritos(constantes) :- jogador(X), tecnico(Y), discute(X, Y).
+
+% 7) Jogador(x) ^ Jogador(y) ^ Discute(x,y) -> Atritos(Constantes)
+%    (com a condição extra: x e y são jogadores DIFERENTES)
+atritos(constantes) :- jogador(X), jogador(Y), X \= Y, discute(X, Y).
+
