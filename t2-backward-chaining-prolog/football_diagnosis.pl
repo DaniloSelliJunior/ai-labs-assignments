@@ -91,6 +91,14 @@ salarios(atrasados).
 % gols_feitos(5).
 %% <<< FIM SITUACAO 2
 
+%% >>> SITUACAO 3  (esperado: time)
+%% Preparo_fisico(Bom), Atritos(Raros), Gols_sofridos(4), Gols_feitos(1)
+% preparo_fisico(bom).
+% atritos(raros).
+% gols_sofridos(4).
+% gols_feitos(1).
+%% <<< FIM SITUACAO 3
+
 %% ----------------------------------------------------------------------------
 %% 4. INTERFACE
 %% ----------------------------------------------------------------------------
