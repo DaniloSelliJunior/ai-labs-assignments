@@ -99,6 +99,14 @@ salarios(atrasados).
 % gols_feitos(1).
 %% <<< FIM SITUACAO 3
 
+%% >>> SITUACAO 4  (esperado: nenhum)
+%% Preparo_fisico(Bom), Gols_sofridos(0), Gols_feitos(2), Salarios(Em_dia)
+% preparo_fisico(bom).
+% gols_sofridos(0).
+% gols_feitos(2).
+% salarios(em_dia).
+%% <<< FIM SITUACAO 4
+
 %% ----------------------------------------------------------------------------
 %% 4. INTERFACE
 %% ----------------------------------------------------------------------------
