@@ -149,3 +149,10 @@ prova(\+ G, nao(G)) :- !, \+ G.
 prova(G, nativo(G)) :- predicate_property(G, built_in), !, call(G).
 prova(G, regra(G, Corpo)) :- clause(G, B), prova(B, Corpo).
 
+mostra(true, _) :- !.
+mostra((A, B), N) :- !, mostra(A, N), mostra(B, N).
+mostra(regra(G, true), N) :- !, tab(N), format('~w   [fato]~n', [G]).
+mostra(regra(G, C), N)    :- !, tab(N), format('~w   [regra]~n', [G]),
+                             N1 is N + 4, mostra(C, N1).
+mostra(nao(G), N)         :- !, tab(N), format('nao(~w)   [negacao por falha]~n', [G]).
+mostra(nativo(G), N)      :- tab(N), format('~w   [predicado embutido]~n', [G]).
