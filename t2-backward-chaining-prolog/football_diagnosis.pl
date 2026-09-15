@@ -131,3 +131,14 @@ diagnostico :-
         forall(member(P, Ps), format('  - ~w~n', [P]))
     ).
 
+% explica/0: para cada problema, mostra UMA árvore de prova (encadeamento
+% para trás: o objetivo é reduzido a subobjetivos até chegar nos fatos).
+explica :-
+    findall(P, problema(P), Ps0),
+    sort(Ps0, Ps),
+    forall(member(P, Ps),
+           (   once(prova(problema(P), Arv)),
+               format('~nProva de problema(~w):~n', [P]),
+               mostra(Arv, 2)
+           )).
+
