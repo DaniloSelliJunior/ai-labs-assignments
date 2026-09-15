@@ -9,6 +9,16 @@
 %% ============================================================================
 
 %% ----------------------------------------------------------------------------
+%% 1. DECLARAÇÕES
+%% ----------------------------------------------------------------------------
+:- dynamic jogador/1, tecnico/1, cartao_vermelho/1, faltou_do_treino/1,
+           lento/1, discute/2, gols_sofridos/1, gols_feitos/1,
+           salarios/1, atritos/1, preparo_fisico/1.
+:- discontiguous jogador/1, tecnico/1, cartao_vermelho/1, lento/1,
+                 discute/2, gols_sofridos/1, gols_feitos/1, salarios/1,
+                 atritos/1, preparo_fisico/1.
+
+%% ----------------------------------------------------------------------------
 %% 2. BASE DE CONHECIMENTO (regras 1 a 13, já em forma de cláusula)
 %% Constantes da lógica (Ruim, Bom, Raros, ...) viram átomos em minúsculas.
 %% ----------------------------------------------------------------------------
