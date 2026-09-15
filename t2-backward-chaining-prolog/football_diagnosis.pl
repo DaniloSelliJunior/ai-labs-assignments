@@ -6,6 +6,14 @@
 %% Problemas de um time de futebol
 %%
 %% Aluno: Danilo Djovano Selli Junior - RA 842868
+%%
+%% COMO USAR
+%%   1) Deixe ATIVA (sem '%' no começo) apenas UMA das situações iniciais da
+%%      seção 3. As demais ficam comentadas.
+%%   2) swipl football_diagnosis.pl
+%%   3) ?- diagnostico.     % lista os problemas identificados
+%%      ?- explica.         % mostra a árvore de prova de cada problema
+%%      ?- problema(P).     % consulta direta (encadeamento para trás)
 %% ============================================================================
 
 %% ----------------------------------------------------------------------------
