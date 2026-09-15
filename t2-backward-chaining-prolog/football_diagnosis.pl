@@ -142,3 +142,10 @@ explica :-
                mostra(Arv, 2)
            )).
 
+% Meta-interpretador simples que devolve a árvore de prova.
+prova(true, true) :- !.
+prova((A, B), (PA, PB)) :- !, prova(A, PA), prova(B, PB).
+prova(\+ G, nao(G)) :- !, \+ G.
+prova(G, nativo(G)) :- predicate_property(G, built_in), !, call(G).
+prova(G, regra(G, Corpo)) :- clause(G, B), prova(B, Corpo).
+
