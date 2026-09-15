@@ -18,6 +18,9 @@
 
 %% ----------------------------------------------------------------------------
 %% 1. DECLARAÇÕES
+%% Predicados que dependem da situação inicial são declarados como dynamic para
+%% que, ao comentar os fatos de uma situação, a consulta falhe silenciosamente
+%% em vez de dar "Unknown procedure" (erro de predicado não definido).
 %% ----------------------------------------------------------------------------
 :- dynamic jogador/1, tecnico/1, cartao_vermelho/1, faltou_do_treino/1,
            lento/1, discute/2, gols_sofridos/1, gols_feitos/1,
