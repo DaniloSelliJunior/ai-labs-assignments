@@ -70,3 +70,52 @@ The average distance of the population drops quickly in the first generations an
 The cities are drawn on a circle only for display. The distances are random, not coordinates, so arrows may cross without the route being bad.
 
 ![Best distance in 30 runs, with and without elitism](t1-tsp-genetic-algorithm/images/elitism_boxplot.png)
+
+## T2: Backward chaining in Prolog
+
+[`football_diagnosis.pl`](t2-backward-chaining-prolog/football_diagnosis.pl)
+
+A rule base (13 rules written as Prolog clauses) that diagnoses the problems of a football team from an initial situation: physical condition, tension between players and coaches, goals scored and conceded, late salaries and so on. Prolog answers a query by backward chaining: it reduces the goal to sub-goals until it reaches facts.
+
+Some of the rules:
+
+```prolog
+% Constant friction and a bad psychological state -> problem with the coaching staff
+problema(equipe_tecnica) :- atritos(constantes), situacao_psicologica(ruim).
+
+% A player arguing with a coach, or two different players arguing -> constant friction
+atritos(constantes) :- jogador(X), tecnico(Y), discute(X, Y).
+atritos(constantes) :- jogador(X), jogador(Y), X \= Y, discute(X, Y).
+
+% A red card means suspended, and a suspended player means a bad psychological state
+suspenso(X) :- cartao_vermelho(X).
+situacao_psicologica(ruim) :- jogador(X), suspenso(X).
+```
+
+The file also has a small meta-interpreter that builds a **proof tree**, so the program can show why each problem was derived:
+
+```prolog
+prova(true, true) :- !.
+prova((A, B), (PA, PB)) :- !, prova(A, PA), prova(B, PB).
+prova(\+ G, nao(G)) :- !, \+ G.
+prova(G, nativo(G)) :- predicate_property(G, built_in), !, call(G).
+prova(G, regra(G, Corpo)) :- clause(G, B), prova(B, Corpo).
+```
+
+**How to use**
+
+```
+$ swipl football_diagnosis.pl
+?- diagnostico.     % lists the problems found
+?- explica.         % prints a proof tree for each problem
+?- problema(P).     % direct query (backward chaining)
+```
+
+The file has four initial situations; keep only one active (uncommented) at a time. The expected result of each one, as annotated in the source:
+
+| Situation | Facts (summary) | Problems derived |
+|---|---|---|
+| 1 (active by default) | a player with a red card who argues with a coach, salaries late | `equipe_tecnica`, `insatisfacao_financeira` |
+| 2 | a slow player, a red card, two players arguing | `preparo_fisico`, `equipe_tecnica` |
+| 3 | good physical condition, rare friction, 4 goals conceded and 1 scored | `time` |
+| 4 | good physical condition, 0 goals conceded and 2 scored, salaries on time | `nenhum` |
