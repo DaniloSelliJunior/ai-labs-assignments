@@ -155,3 +155,7 @@ f1   = f1_score(y_test, y_pred, labels=classes, average=None, zero_division=0)
 ![First levels of the decision tree](t3-decision-tree/images/tree_top_levels.png)
 
 The full tree is too large to read, so the figure shows the first 3 levels. The root tests `safety_low`: cars with low safety (409 in the training set) are always `unacc`. Each box shows the test, the entropy, the number of cars and how many there are of each class. Columns are binary, so `<= 0.5` means the car does not have that value.
+
+![Confusion matrix on the test set](t3-decision-tree/images/confusion_matrix.png)
+
+Rows are the real class and columns the predicted class. The 8 errors are 5 `unacc` predicted as `acc`, 1 `acc` predicted as `unacc` and 2 `acc` predicted as `good`.
