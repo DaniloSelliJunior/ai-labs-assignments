@@ -159,3 +159,45 @@ The full tree is too large to read, so the figure shows the first 3 levels. The 
 ![Confusion matrix on the test set](t3-decision-tree/images/confusion_matrix.png)
 
 Rows are the real class and columns the predicted class. The 8 errors are 5 `unacc` predicted as `acc`, 1 `acc` predicted as `unacc` and 2 `acc` predicted as `good`.
+
+## T4: K-Means and the elbow method on Wine
+
+[`kmeans_elbow_wine.ipynb`](t4-kmeans-elbow/kmeans_elbow_wine.ipynb)
+
+K-Means clustering on the [Wine](https://archive.ics.uci.edu/dataset/109/wine) dataset from UCI: 178 wines from 3 cultivars, described by 13 chemical measurements. The class column is removed before clustering and only used afterwards, to check the result (external validation). The attributes are scaled to [0, 1] with `MinMaxScaler`, because K-Means uses distances and `proline` (hundreds to thousands) would otherwise dominate `hue` (about 1). `get_dummies` is applied too, but Wine has no nominal attributes, so it changes nothing.
+
+1. K-Means with k = 3 (the number of classes), validated with **ARI** and **AMI**.
+2. K-Means for every k from 2 to 15.
+3. For each k, the sum of squared distances (`inertia_`) and the **silhouette**.
+4. Pick k with the elbow of the inertia curve and the peak of the silhouette.
+
+```python
+kmeans = KMeans(n_clusters=3, n_init=50, random_state=42).fit(X_norm)
+ari = adjusted_rand_score(y, kmeans.labels_)
+ami = adjusted_mutual_info_score(y, kmeans.labels_)
+
+modelos = {}
+for k in range(2, 16):
+    modelos[k] = KMeans(n_clusters=k, n_init=50, random_state=42).fit(X_norm)
+
+inertias  = [modelos[k].inertia_ for k in modelos]
+silhuetas = [silhouette_score(X_norm, modelos[k].labels_) for k in modelos]
+```
+
+**Results**
+
+- With k = 3: **ARI = 0.8685** and **AMI = 0.8514**, so the clusters are close to the real cultivars (1 is identical, about 0 is random).
+- Real class (rows) against the cluster found (columns): classes 1 and 3 each fall into a single cluster, and 8 of the 71 wines of class 2 end up in other clusters.
+
+| Class | Cluster 0 | Cluster 1 | Cluster 2 |
+|---|---|---|---|
+| 1 | 0 | 0 | 59 |
+| 2 | 63 | 6 | 2 |
+| 3 | 0 | 48 | 0 |
+
+- **Elbow at k = 3:** the inertia falls by 15.58 from k = 2 to k = 3 and only by 4.18 from k = 3 to k = 4.
+- **Silhouette peak at k = 3** (0.3013). k = 2 is almost tied (0.2987), and the values are low overall, so the clusters overlap somewhat.
+
+![Elbow method: inertia for each k](t4-kmeans-elbow/images/elbow.png)
+
+![Silhouette for each k](t4-kmeans-elbow/images/silhouette.png)
