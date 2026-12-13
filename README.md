@@ -119,3 +119,39 @@ The file has four initial situations; keep only one active (uncommented) at a ti
 | 2 | a slow player, a red card, two players arguing | `preparo_fisico`, `equipe_tecnica` |
 | 3 | good physical condition, rare friction, 4 goals conceded and 1 scored | `time` |
 | 4 | good physical condition, 0 goals conceded and 2 scored, salaries on time | `nenhum` |
+
+## T3: Decision tree on Car Evaluation
+
+[`decision_tree_car_evaluation.ipynb`](t3-decision-tree/decision_tree_car_evaluation.ipynb)
+
+A decision tree (supervised classification) on the [Car Evaluation](https://archive.ics.uci.edu/dataset/19/car+evaluation) dataset from UCI: 1,728 cars described by 6 nominal attributes (`buying`, `maint`, `doors`, `persons`, `lug_boot`, `safety`), with 4 classes: `unacc` (1,210), `acc` (384), `good` (69) and `vgood` (65). The classes are unbalanced, so the evaluation looks at each class and not only at accuracy.
+
+Steps: read the CSV with `pandas`, split `X` and `y`, turn the nominal attributes into binary columns, split into train and test, train the tree with `criterion='entropy'`, plot it, predict the test set and evaluate with the metrics computed one by one.
+
+```python
+X_bin = pd.get_dummies(X).astype(int)            # 6 nominal columns -> 21 binary columns
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X_bin, y, test_size=0.30, random_state=42, stratify=y)   # 1,209 train / 519 test
+
+arvore = DecisionTreeClassifier(criterion='entropy', random_state=42)
+arvore.fit(X_train, y_train)                     # depth 13, 68 leaves
+
+prec = precision_score(y_test, y_pred, labels=classes, average=None, zero_division=0)
+rec  = recall_score(y_test, y_pred, labels=classes, average=None, zero_division=0)
+f1   = f1_score(y_test, y_pred, labels=classes, average=None, zero_division=0)
+```
+
+**Results** (test set, 519 cars): accuracy **98.46%** (511 correct, 8 errors). All 8 errors involve the `acc` class.
+
+| Class | Precision | Recall | F-measure | Cars in the test set |
+|---|---|---|---|---|
+| unacc | 0.9972 | 0.9862 | 0.9917 | 363 |
+| acc | 0.9573 | 0.9739 | 0.9655 | 115 |
+| good | 0.9130 | 1.0000 | 0.9545 | 21 |
+| vgood | 1.0000 | 1.0000 | 1.0000 | 20 |
+| macro average | 0.9669 | 0.9900 | 0.9779 | |
+
+![First levels of the decision tree](t3-decision-tree/images/tree_top_levels.png)
+
+The full tree is too large to read, so the figure shows the first 3 levels. The root tests `safety_low`: cars with low safety (409 in the training set) are always `unacc`. Each box shows the test, the entropy, the number of cars and how many there are of each class. Columns are binary, so `<= 0.5` means the car does not have that value.
